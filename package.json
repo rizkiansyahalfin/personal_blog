@@ -1,0 +1,19 @@
+{
+  "name": "personal_blog",
+  "version": "1.0.0",
+  "description": "Repositori ini berisi panduan langkah demi langkah untuk membuat aplikasi blog personal sederhana menggunakan Node.js, Express.js, dan EJS sebagai templating engine. Penyimpanan data artikel menggunakan sistem file (filesystem) dalam format JSON, menjadikannya proyek yang bagus untuk memahami dasar-dasar backend Node.js tanpa memerlukan database.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.2.1",
+    "express-session": "^1.18.2"
+  }
+}
