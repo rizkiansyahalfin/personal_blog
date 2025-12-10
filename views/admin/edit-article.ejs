@@ -1,0 +1,32 @@
+<%- include('../partials/header') %>
+
+<div class="container" style="max-width: 800px; margin: 2rem auto;">
+    <h2 class="mb-2">✏️ Edit Article</h2>
+
+    <% if (error) { %>
+        <div class="alert alert-danger">
+            <strong>Error:</strong> <%= error %>
+        </div>
+    <% } %>
+
+    <form action="/admin/edit/<%= article.id %>" method="POST" class="card">
+        <div class="mb-2">
+            <label for="title">Article Title</label>
+            <input type="text" id="title" name="title" value="<%= article.title %>" required>
+            <small class="text-muted">Minimum 3 characters, maximum 255 characters</small>
+        </div>
+
+        <div class="mb-2">
+            <label for="content">Article Content</label>
+            <textarea id="content" name="content" rows="12" required><%= article.content %></textarea>
+            <small class="text-muted">Minimum 10 characters, maximum 100,000 characters</small>
+        </div>
+
+        <div style="display:flex; gap:1rem;">
+            <button type="submit" class="btn btn-primary">💾 Update Article</button>
+            <a href="/admin" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<%- include('../partials/footer') %>

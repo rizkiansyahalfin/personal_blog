@@ -1,0 +1,54 @@
+<%- include('../partials/header') %>
+
+<div class="container">
+    <div style="margin: 2rem 0; display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="/admin/add" class="btn btn-primary">➕ Add New Article</a>
+        <a href="/logout" class="btn btn-secondary">Logout</a>
+    </div>
+
+    <% if (success) { %>
+        <div class="alert alert-success">
+            <strong>Success:</strong> <%= success %>
+        </div>
+    <% } %>
+
+    <% if (error) { %>
+        <div class="alert alert-danger">
+            <strong>Error:</strong> <%= error %>
+        </div>
+    <% } %>
+
+    <h2 class="mt-2 mb-2">📚 Articles</h2>
+
+    <% if (articles && articles.length > 0) { %>
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Date</th>
+                        <th style="text-align:center;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% articles.forEach((article) => { %>
+                        <tr>
+                            <td><strong><%= article.title %></strong></td>
+                            <td><%= new Date(article.date).toLocaleDateString() %></td>
+                            <td style="text-align:center;">
+                                <a href="/admin/edit/<%= article.id %>" class="btn btn-success">Edit</a>
+                                <a href="/admin/delete/<%= article.id %>" class="btn btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    <% } else { %>
+        <div class="card text-center">
+            <p class="text-muted">No articles found. <a href="/admin/add">Create one now!</a></p>
+        </div>
+    <% } %>
+</div>
+
+<%- include('../partials/footer') %>
