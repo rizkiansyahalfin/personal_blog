@@ -1,0 +1,6 @@
+{
+  "id": "1678972800000",
+  "title": "Getting Started with Express.js",
+  "content": "Express.js is a minimal and flexible Node.js web application framework that provides a robust set of features for web and mobile applications. It provides a thin layer of fundamental web application features, without obscuring Node.js features.\n\nIn this guide, we'll explore the basics of Express.js and how to build a simple web server. Express makes it easy to build robust APIs and web applications with features like:\n\n- Routing: Define application endpoints\n- Middleware: Handle requests and responses\n- Static file serving: Serve CSS, images, and JavaScript\n- Template engines: Render dynamic HTML\n\nStarting with Express is straightforward. You can create a simple server with just a few lines of code. Express handles the complexity while keeping your code clean and maintainable.",
+  "date": "2023-03-16T14:30:00.000Z"
+}
